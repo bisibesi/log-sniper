@@ -1,0 +1,41 @@
+# Log Sniper Configuration File
+# Place this file in the same directory as the log-sniper executable
+
+server:
+  port: 8080  # HTTP server port (1-65535)
+
+# Log targets to monitor
+targets:
+  # Local log file example
+  - id: "local-app"           # Optional: Auto-generated if empty
+    name: "Application Log"
+    type: "local"
+    path: "/var/log/app/application.log"
+    color: "#3B82F6"          # Optional: Auto-assigned from palette if empty
+    encoding: "utf8"          # Options: auto, utf8, euc-kr (default: auto)
+
+  # Remote SSH log example
+  - name: "Production Server"
+    type: "ssh"
+    path: "/var/log/nginx/access.log"
+    encoding: "auto"
+    ssh:
+      host: "192.168.1.100"
+      user: "deploy"
+      password: "secret123"   # Either password or keyPath required
+      # keyPath: "/home/user/.ssh/id_rsa"  # Alternative to password
+
+  # Another remote example with SSH key
+  - name: "Database Server"
+    type: "ssh"
+    path: "/var/log/postgresql/postgresql.log"
+    color: "#10B981"
+    ssh:
+      host: "db.example.com"
+      user: "admin"
+      keyPath: "/home/user/.ssh/db_key"
+
+# Slack alerting configuration
+alert:
+  enabled: false
+  webhookURL: "https://hooks.slack.com/services/YOUR/WEBHOOK/URL"
